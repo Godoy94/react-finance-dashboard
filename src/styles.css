@@ -83,7 +83,9 @@ main { display: grid; gap: 20px; }
 
 .charts { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
 .chart-card h2 { margin-bottom: 12px; }
+.chart-card { display: flex; flex-direction: column; }
 .chart { height: 280px; }
+.chart-card > .chart { flex: 1; min-height: 280px; }
 .category-body { display: grid; gap: 12px; }
 .chart-pie { height: 200px; }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.88rem; }
@@ -116,6 +118,7 @@ input[aria-invalid='true'] { border-color: var(--negative); }
 .actions { white-space: nowrap; text-align: right; }
 .icon-btn { background: none; border: 0; cursor: pointer; font-size: 1rem; padding: 6px; border-radius: 8px; }
 .icon-btn:hover { background: var(--hover); }
+.load-more { display: flex; justify-content: center; margin-top: 14px; }
 .empty { color: var(--muted); text-align: center; padding: 28px 0; }
 
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 24px; color: var(--muted); font-size: 0.82rem; }

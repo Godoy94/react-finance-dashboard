@@ -103,3 +103,22 @@ describe('App', () => {
     expect(localStorage.getItem('fin-theme')).toBe('dark')
   })
 })
+
+describe('paginação da lista', () => {
+  it('mostra 12 itens e permite carregar mais', async () => {
+    const many: Transaction[] = Array.from({ length: 30 }, (_, i) => ({
+      id: `t${i}`,
+      description: `Item ${i}`,
+      amount: 10,
+      type: 'expense',
+      category: 'Lazer',
+      date: `2026-05-${String((i % 28) + 1).padStart(2, '0')}`,
+    }))
+    localStorage.setItem(TRANSACTIONS_KEY, JSON.stringify(many))
+    const user = userEvent.setup()
+    render(<App />)
+    expect(screen.getAllByRole('row')).toHaveLength(13)
+    await user.click(screen.getByRole('button', { name: /ver mais \(18 restantes\)/i }))
+    expect(screen.getAllByRole('row')).toHaveLength(25)
+  })
+})

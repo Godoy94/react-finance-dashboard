@@ -20,6 +20,8 @@ import {
   summarize,
 } from './utils/transactions'
 
+const PAGE_SIZE = 12
+
 type FormState = { mode: 'closed' } | { mode: 'create' } | { mode: 'edit'; transaction: Transaction }
 
 export default function App() {
@@ -27,12 +29,18 @@ export default function App() {
   const { transactions, add, update, remove, reset } = useTransactions()
   const [filters, setFilters] = useState<FiltersState>(EMPTY_FILTERS)
   const [form, setForm] = useState<FormState>({ mode: 'closed' })
+  const [visible, setVisible] = useState(PAGE_SIZE)
   const [toDelete, setToDelete] = useState<Transaction | null>(null)
 
   const filtered = useMemo(() => sortByDateDesc(filterTransactions(transactions, filters)), [transactions, filters])
   const summary = useMemo(() => summarize(filtered), [filtered])
   const monthly = useMemo(() => monthlySeries(filtered), [filtered])
   const categories = useMemo(() => categoryBreakdown(filtered), [filtered])
+
+  const changeFilters = useCallback((next: FiltersState) => {
+    setFilters(next)
+    setVisible(PAGE_SIZE)
+  }, [])
 
   const closeForm = useCallback(() => setForm({ mode: 'closed' }), [])
   const closeConfirm = useCallback(() => setToDelete(null), [])
@@ -64,8 +72,15 @@ export default function App() {
               {filtered.length} {filtered.length === 1 ? 'resultado' : 'resultados'}
             </span>
           </div>
-          <Filters filters={filters} onChange={setFilters} />
-          <TransactionList items={filtered} onEdit={(t) => setForm({ mode: 'edit', transaction: t })} onDelete={setToDelete} />
+          <Filters filters={filters} onChange={changeFilters} />
+          <TransactionList items={filtered.slice(0, visible)} onEdit={(t) => setForm({ mode: 'edit', transaction: t })} onDelete={setToDelete} />
+          {filtered.length > visible && (
+            <div className="load-more">
+              <button type="button" className="btn btn-ghost" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+                Ver mais ({filtered.length - visible} restantes)
+              </button>
+            </div>
+          )}
         </section>
       </main>
       <footer className="footer">

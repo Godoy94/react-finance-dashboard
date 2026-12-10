@@ -13,8 +13,8 @@ export function MonthlyChart({ data }: { data: MonthlyPoint[] }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="label" stroke="var(--muted)" tickLine={false} />
-              <YAxis stroke="var(--muted)" tickLine={false} axisLine={false} tickFormatter={formatCompactCurrency} width={72} />
+              <XAxis dataKey="label" stroke="var(--muted)" tickLine={false} interval={0} tick={{ fontSize: 12 }} />
+              <YAxis stroke="var(--muted)" tickLine={false} axisLine={false} tickFormatter={formatCompactCurrency} width={78} tick={{ fontSize: 12 }} />
               <Tooltip
                 formatter={(v) => formatCurrency(Number(v))}
                 contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }}
