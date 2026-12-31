@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Godoy94/react-finance-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/react-finance-dashboard/actions/workflows/ci.yml)
 
-Dashboard de finanças pessoais feito com **React 18 + TypeScript + Vite**. Acompanhe saldo, receitas e despesas, visualize a evolução mensal e a distribuição dos gastos por categoria, e gerencie suas transações com filtros e busca. Os dados ficam salvos no `localStorage` do navegador, sem backend e sem chaves de API.
+Dashboard de finanças pessoais feito com **React 19 + TypeScript + Vite**. Acompanhe saldo, receitas e despesas, visualize a evolução mensal e a distribuição dos gastos por categoria, e gerencie suas transações com filtros e busca. Os dados ficam salvos no `localStorage` do navegador, sem backend e sem chaves de API.
 
 ![Screenshot do dashboard](docs/screenshot.png)
 
@@ -21,7 +21,7 @@ Dashboard de finanças pessoais feito com **React 18 + TypeScript + Vite**. Acom
 
 ## 🧰 Stack
 
-React 18 · TypeScript · Vite · Recharts · Vitest · Testing Library · ESLint · GitHub Actions
+React 19 · TypeScript · Vite · Recharts · Vitest · Testing Library · ESLint · GitHub Actions
 
 ## 📁 Estrutura de pastas
 
